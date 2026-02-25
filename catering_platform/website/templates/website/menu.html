@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Catering Menu{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Catering Menu</h2>
+
+{% for category in categories %}
+<h4 class="mt-4">{{ category.name }}</h4>
+<div class="row">
+    {% for item in category.menuitem_set.all %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <img src="{{ item.image.url }}" class="card-img-top">
+            <div class="card-body">
+                <h5>{{ item.name }}</h5>
+                <p>{{ item.description }}</p>
+                <strong>₦{{ item.price_per_person }}</strong>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

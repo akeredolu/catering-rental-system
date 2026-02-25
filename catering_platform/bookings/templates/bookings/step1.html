@@ -1,0 +1,20 @@
+<form hx-post="/bookings/step1/" hx-target="#quote-box">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <!-- Real-time date availability -->
+    <label for="event_date">Event Date:</label>
+    <input type="date"
+           id="event_date"
+           name="event_date"
+           hx-get="/bookings/check-date/"
+           hx-trigger="change"
+           hx-target="#availability-status"
+           hx-swap="innerHTML">
+
+    <div id="availability-status"></div>
+
+    <button class="btn btn-primary mt-2">Next</button>
+</form>
+
+<div id="quote-box"></div>

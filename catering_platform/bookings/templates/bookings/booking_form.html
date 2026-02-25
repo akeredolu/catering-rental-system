@@ -1,0 +1,17 @@
+<form method="post">
+    {% csrf_token %}
+
+    <label for="event_date">Select Event Date:</label>
+    <input type="date"
+           id="event_date"
+           name="event_date"
+           hx-get="/check-date/"
+           hx-trigger="change"
+           hx-target="#availability-status"
+           hx-swap="innerHTML">
+
+    <div id="availability-status" class="mt-2"></div>
+
+    <!-- Other booking fields -->
+    <button type="submit" class="btn btn-primary mt-3">Book Now</button>
+</form>

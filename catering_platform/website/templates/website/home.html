@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Premium Catering & Event Rentals{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="text-center py-5 bg-light rounded">
+    <h1 class="display-5 fw-bold">Premium Catering & Event Rentals</h1>
+    <p class="lead">Making your events unforgettable with exceptional service.</p>
+    <a href="/quote/" class="btn btn-primary btn-lg">Get Instant Quote</a>
+</section>
+
+<!-- SERVICES -->
+<div class="mt-5">
+    <h3 class="mb-3">Popular Catering Options</h3>
+    <div class="row">
+        {% for item in featured_menus %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <img src="{{ item.image.url }}" class="card-img-top">
+                <div class="card-body">
+                    <h5>{{ item.name }}</h5>
+                    <p>{{ item.price_per_person }} per person</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="mt-5">
+    <h3 class="mb-3">Event Rentals</h3>
+    <div class="row">
+        {% for item in rentals %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <img src="{{ item.image.url }}" class="card-img-top">
+                <div class="card-body">
+                    <h5>{{ item.name }}</h5>
+                    <p>₦{{ item.price }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

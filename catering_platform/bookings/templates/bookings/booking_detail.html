@@ -1,0 +1,49 @@
+<!-- MENU & RENTAL APPROVALS -->
+{% if not booking.menu_approved %}
+    <a href="{% url 'approve_menu' booking.id %}" class="btn btn-success">
+        Approve Menu
+    </a>
+{% else %}
+    <p style="color: green;">✔ Menu Approved</p>
+{% endif %}
+
+{% if not booking.rental_approved %}
+    <a href="{% url 'approve_rental' booking.id %}" class="btn btn-primary">
+        Approve Rental
+    </a>
+{% else %}
+    <p style="color: green;">✔ Rental Approved</p>
+{% endif %}
+
+<hr>
+
+<!-- BOOKING STATUS BADGES -->
+<h2>Booking Status</h2>
+{% if booking.status == 'confirmed' %}
+    <span class="badge bg-success">Confirmed</span>
+{% elif booking.status == 'pending_payment' %}
+    <span class="badge bg-warning">Pending Payment</span>
+{% elif booking.status == 'cancelled' %}
+    <span class="badge bg-danger">Cancelled</span>
+{% endif %}
+
+<hr>
+
+<a href="{% url 'download_timeline' booking.id %}" class="btn btn-secondary">
+    Download Timeline PDF
+</a>
+
+<!-- EVENT TIMELINE -->
+<h2>Event Timeline</h2>
+{% if timeline %}
+    <ul class="list-group">
+    {% for event in timeline %}
+        <li class="list-group-item">
+            <strong>{{ event.time|time:"H:i" }}</strong> - {{ event.title }}
+            {% if event.notes %}<br><em>{{ event.notes }}</em>{% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No timeline events yet.</p>
+{% endif %}

@@ -1,0 +1,11 @@
+<h4>Select Catering Options</h4>
+<form hx-post="/bookings/step2/" hx-target="#quote-box">
+    {% csrf_token %}
+    {% for item in items %}
+    <div>
+        <input type="checkbox" name="menu_items" value="{{ item.id }}">
+        {{ item.name }} (₦{{ item.price_per_person }})
+    </div>
+    {% endfor %}
+    <button class="btn btn-primary mt-2">Next</button>
+</form>

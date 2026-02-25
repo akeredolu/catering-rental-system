@@ -1,0 +1,14 @@
+<!-- bookings/templates/bookings/chat.html -->
+<h2>Chat with Planner for Booking #{{ booking.id }}</h2>
+
+<div class="chat-box" style="border:1px solid #ccc; padding:10px; height:300px; overflow-y:scroll;">
+    {% for msg in messages %}
+        <p><strong>{{ msg.sender.username }}:</strong> {{ msg.message }} <em style="font-size:0.8rem">{{ msg.timestamp|time:"H:i" }}</em></p>
+    {% endfor %}
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="message" placeholder="Type your message" required style="width:70%;">
+    <button type="submit">Send</button>
+</form>

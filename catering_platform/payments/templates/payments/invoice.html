@@ -1,0 +1,4 @@
+<h2>Invoice</h2>
+<p>Booking ID: {{ invoice.booking.id }}</p>
+<p>Amount: ₦{{ invoice.amount }}</p>
+<p>Status: {% if invoice.paid %}Paid{% else %}Pending{% endif %}</p>

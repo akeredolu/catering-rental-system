@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Event Timeline PDF</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h2 { color: #007bff; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 10px; }
+        .time { font-weight: bold; }
+        .notes { font-style: italic; color: #555; }
+    </style>
+</head>
+<body>
+    <h2>Event Timeline for Booking #{{ booking.id }}</h2>
+    <ul>
+        {% for event in timeline %}
+            <li>
+                <span class="time">{{ event.time|time:"H:i" }}</span> - {{ event.title }}
+                {% if event.notes %}
+                    <span class="notes"> - {{ event.notes }}</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<h4>Select Rentals</h4>
+<form hx-post="/bookings/step3/" hx-target="#quote-box">
+    {% csrf_token %}
+    {% for item in rentals %}
+    <div>
+        <input type="checkbox" name="rental_items" value="{{ item.id }}">
+        {{ item.name }} (₦{{ item.price }})
+    </div>
+    {% endfor %}
+    <button class="btn btn-primary mt-2">Next</button>
+</form>
